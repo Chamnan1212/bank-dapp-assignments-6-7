@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bank DApp · Assignment 6 และ 7</title>
+<style>
+:root{color-scheme:dark;font:16px/1.6 "Leelawadee UI",system-ui,sans-serif;background:#10181e;color:#f0f5f4}
+*{box-sizing:border-box}body{margin:0}main{max-width:960px;margin:auto;padding:clamp(22px,5vw,60px) 22px}header{display:flex;justify-content:space-between;align-items:start;flex-wrap:wrap;gap:16px;margin-bottom:25px}h1,h2,p{margin:0}h1{font-size:clamp(2.4rem,7vw,4.3rem);line-height:1.1;letter-spacing:-.05em}h2{font-size:1.25rem;margin-bottom:10px}header p,.muted{color:#a9bbbc}small{display:block;color:#8fd6c4;margin-bottom:8px}section,form{background:#18242b;border:1px solid #32444b;border-radius:18px;padding:20px}section+section{margin-top:16px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0}.row{display:flex;flex-wrap:wrap;gap:12px;align-items:end}.grow{flex:1;min-width:230px}label{display:block}input,select,button{font:inherit;border-radius:9px;padding:10px 12px}input,select{display:block;width:100%;background:#10181e;color:#f0f5f4;border:1px solid #53666e}button{border:0;font-weight:700;background:#9be8d0;color:#102a28;cursor:pointer}button.secondary{background:#273a42;color:#f0f5f4}button:disabled{opacity:.5;cursor:default}form button{margin-top:13px}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #ffd384;outline-offset:3px}output{display:block;font-size:clamp(1.8rem,5vw,3rem);font-weight:700;overflow-wrap:anywhere}#wallet,#status{overflow-wrap:anywhere}#status{margin-top:14px;min-height:2em;color:#b3dfd7}#status.error{color:#ffb5aa}a{color:#9be8d0}details{margin-top:12px}summary{cursor:pointer}@media(max-width:620px){.grid{grid-template-columns:1fr}}
+</style>
+<script src="bank.js" defer></script>
+</head>
+<body>
+<main>
+<header><div><small>Assignment 6 และ 7</small><h1>Bank DApp</h1><p>66073998 ชำนาญ เกษมสัตย์</p></div><button id="connect" type="button">เชื่อม MetaMask</button></header>
+<section aria-labelledby="contract-title">
+<h2 id="contract-title">สัญญาธนาคาร</h2>
+<p id="wallet" class="muted">ยังไม่ได้เชื่อมกระเป๋า</p>
+<p id="network" class="muted">เครือข่าย Ethereum Hoodi (560048)</p>
+<details id="settings">
+<summary>ตั้งค่าสัญญา</summary>
+<div class="row">
+<label class="grow" for="address">Contract Address<input id="address" placeholder="0x…" autocomplete="off" spellcheck="false"></label>
+<label for="balanceMethod">ฟังก์ชันอ่านยอด<select id="balanceMethod"><option>checkBalance()</option><option>checkBlance()</option><option>getBalance()</option><option>balances(address)</option><option>balanceOf(address)</option></select></label>
+<button type="button" class="secondary" id="apply">ตรวจสอบสัญญา</button>
+</div>
+</details>
+</section>
+<section aria-labelledby="balance-title">
+<div class="row"><div class="grow"><h2 id="balance-title">ยอดคงเหลือในสัญญา</h2><output id="balance">—</output></div><button class="secondary action" id="refresh" type="button" disabled>ตรวจสอบยอด</button></div>
+</section>
+<div class="grid">
+<form id="deposit"><h2>ฝาก ETH</h2><label>จำนวน ETH<input name="amount" inputmode="decimal" placeholder="0.01" required></label><button class="action" disabled>ฝากเงิน</button></form>
+<form id="withdraw"><h2>ถอน ETH</h2><label>จำนวน ETH<input name="amount" inputmode="decimal" placeholder="0.01" required></label><button class="action" disabled>ถอนเงิน</button></form>
+</div>
+<p id="status" role="status" aria-live="polite"></p>
+<a id="transaction" hidden target="_blank" rel="noopener noreferrer">ดูธุรกรรมบน Blockscout</a>
+</main>
+</body></html>
